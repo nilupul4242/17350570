@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "RoomRadar",
+    "slug": "fehmlogExpo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/roomradar.ico",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/roomradar3.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/roomradar2.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.nilupul4242.fehmlogExpo"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d7586374-00af-4283-a877-01ee1754f906"
+      }
+    },
+    "owner": "nilupul4242"
+  }
+}

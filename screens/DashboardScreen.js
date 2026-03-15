@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import React, { useContext, useCallback, useState, useEffect } from 'react';
+=======
+import React, { useContext, useCallback, useState } from 'react';
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 import { useFocusEffect } from '@react-navigation/native';
 import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { ActivityIndicator, Card, Text, useTheme, Title, Button } from 'react-native-paper';
@@ -6,8 +10,11 @@ import DashboardTile from '../components/DashboardTile';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import LanguageContext from '../contexts/LanguageContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+<<<<<<< HEAD
 import BASE_URL from '../utils/apiConfig';
 import * as Notifications from 'expo-notifications';
+=======
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 
 export default function DashboardScreen({ navigation }) {
   const [dashboardData, setDashboardData] = useState({
@@ -53,6 +60,7 @@ export default function DashboardScreen({ navigation }) {
       const fetchDashboardData = async () => {
         try {
           setLoading(true);
+<<<<<<< HEAD
           const response = await fetch(`${BASE_URL}/Maintenance/dashboard`);
 
           if (!response.ok) {
@@ -85,6 +93,15 @@ export default function DashboardScreen({ navigation }) {
         } catch (error) {
           console.error('Fetch error:', error);
           Alert.alert('Error', error.message);
+=======
+          const response = await fetch('http://172.20.10.2:5000/api/Maintenance/dashboard');
+          const data = await response.json();
+          if (isActive) {
+            setDashboardData(data);
+          }
+        } catch (error) {
+          console.error('Fetch error:', error);
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
         } finally {
           if (isActive) setLoading(false);
         }
@@ -98,6 +115,7 @@ export default function DashboardScreen({ navigation }) {
     }, [])
   );
 
+<<<<<<< HEAD
   //Listen for incoming push notifications
   useEffect(() => {
     const subscription = Notifications.addNotificationReceivedListener(notification => {
@@ -108,6 +126,8 @@ export default function DashboardScreen({ navigation }) {
     return () => subscription.remove();
   }, []);
 
+=======
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
   const handleLogout = () => {
     Alert.alert(
       t.logoutConfirmTitle,
@@ -145,7 +165,11 @@ export default function DashboardScreen({ navigation }) {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
+<<<<<<< HEAD
       {/* Top Right Menu */}
+=======
+      {/* Container for LanguageSwitcher and Logout button */}
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
       <View style={styles.topRightContainer}>
         <LanguageSwitcher />
         <Button
@@ -167,10 +191,16 @@ export default function DashboardScreen({ navigation }) {
           onPress={() => navigation.navigate('IssueDetailsScreen')}
         >
           <Card.Content>
+<<<<<<< HEAD
             <DashboardTile
               title={t.issuesReportedToday}
               count={dashboardData.issuesReportedToday}
               onPress={() => navigation.navigate('IssueDetailsScreen')}
+=======
+            <DashboardTile  onPress={() => navigation.navigate('IssueDetailsScreen')}
+              title={t.issuesReportedToday}
+              count={dashboardData.issuesReportedToday}
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
             />
           </Card.Content>
         </Card>
@@ -180,10 +210,16 @@ export default function DashboardScreen({ navigation }) {
           onPress={() => navigation.navigate('IssueDetailsScreen')}
         >
           <Card.Content>
+<<<<<<< HEAD
             <DashboardTile
               title={t.issuesResolvedToday}
               count={dashboardData.issuesResolvedToday}
               onPress={() => navigation.navigate('IssueDetailsScreen')}
+=======
+            <DashboardTile  onPress={() => navigation.navigate('IssueDetailsScreen')}
+              title={t.issuesResolvedToday}
+              count={dashboardData.issuesResolvedToday}
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
             />
           </Card.Content>
         </Card>

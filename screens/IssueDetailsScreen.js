@@ -4,7 +4,11 @@ import { Title, useTheme, Divider, Menu, Button } from 'react-native-paper';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-root-toast';
+<<<<<<< HEAD
 import BASE_URL from '../utils/apiConfig'; 
+=======
+
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 import IssueList from '../components/IssueList';
 import LoadingSpinner from '../components/LoadingSpinner';
 import LanguageContext from '../contexts/LanguageContext';
@@ -43,7 +47,11 @@ export default function IssueDetailsScreen() {
   const fetchIssues = async () => {
     try {
       setLoading(true);
+<<<<<<< HEAD
       const response = await fetch(`${BASE_URL}/Maintenance/issues?isResolved=${isResolved}`);
+=======
+      const response = await fetch(`http://172.20.10.2:5000/api/Maintenance/issues?isResolved=${isResolved}`);
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
       const data = await response.json();
       setIssues(data);
     } catch (error) {

@@ -6,7 +6,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIsFocused } from '@react-navigation/native';
 import LanguageContext from '../contexts/LanguageContext';
 import LanguageSwitcher from '../components/LanguageSwitcher';
+<<<<<<< HEAD
 import BASE_URL from '../utils/apiConfig'; 
+=======
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 
 export default function UpdateIssueScreen() {
   const [issues, setIssues] = useState([]);
@@ -79,7 +82,11 @@ export default function UpdateIssueScreen() {
 
   const fetchIssues = async () => {
     try {
+<<<<<<< HEAD
       const res = await fetch(`${BASE_URL}/Maintenance/get-issuesforupdate`);
+=======
+      const res = await fetch('http://172.20.10.2:5000/api/Maintenance/get-issuesforupdate');
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
       const json = await res.json();
       if (json.success) {
         const unresolved = json.data.filter(issue => !issue.isResolved);
@@ -102,7 +109,11 @@ export default function UpdateIssueScreen() {
         return;
       }
 
+<<<<<<< HEAD
       const res = await fetch(`${BASE_URL}/Maintenance/update-status`, {
+=======
+      const res = await fetch('http://172.20.10.2:5000/api/Maintenance/update-status', {
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

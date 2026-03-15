@@ -23,4 +23,8 @@ export default function App() {
     </LanguageContext.Provider>
     </RootSiblingParent>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c8db735cdd9e183ab289877854c4facd2976364d

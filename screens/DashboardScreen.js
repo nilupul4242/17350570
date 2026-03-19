@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import React, { useContext, useCallback, useState, useEffect } from 'react';
 =======
 import React, { useContext, useCallback, useState } from 'react';

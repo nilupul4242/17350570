@@ -1,5 +1,4 @@
 import React, { useContext, useCallback, useState, useEffect } from 'react';
-import React, { useContext, useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { ActivityIndicator, Card, Text, useTheme, Title, Button } from 'react-native-paper';

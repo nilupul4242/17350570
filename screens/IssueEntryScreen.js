@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useContext } from 'react';
-<<<<<<< HEAD
 import {
   View,
   StyleSheet,
@@ -12,19 +11,12 @@ import {
 } from 'react-native';
 import { SelectList } from 'react-native-dropdown-select-list';
 import { TextInput, Button, Card } from 'react-native-paper';
-=======
-import { View, StyleSheet, Alert } from 'react-native';
-import { TextInput, Button, Card, Menu } from 'react-native-paper';
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 import { useTheme } from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-root-toast';
 import LanguageContext from '../contexts/LanguageContext';
 import LanguageSwitcher from '../components/LanguageSwitcher';
-<<<<<<< HEAD
 import BASE_URL from '../utils/apiConfig'; 
-=======
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 
 export default function IssueEntryScreen({ navigation }) {
   const { colors } = useTheme();
@@ -39,7 +31,6 @@ export default function IssueEntryScreen({ navigation }) {
     assignedPerson: '',
   });
 
-<<<<<<< HEAD
   const [username, setUsername] = useState('');
   const [hotelId, setHotelId] = useState('');
   const [assignedUsers, setAssignedUsers] = useState([]);
@@ -47,12 +38,6 @@ export default function IssueEntryScreen({ navigation }) {
 
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedAssignedPerson, setSelectedAssignedPerson] = useState('');
-=======
-  const [categoryMenuVisible, setCategoryMenuVisible] = useState(false);
-  const [assignedPersonMenuVisible, setAssignedPersonMenuVisible] = useState(false);
-  const [username, setUsername] = useState('');
-  const [hotelId, setHotelId] = useState('');
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
 
   const t = {
     en: {
@@ -81,7 +66,6 @@ export default function IssueEntryScreen({ navigation }) {
     },
   }[language] || {};
 
-<<<<<<< HEAD
   const categoryData = [
     { key: '1', value: t.maintenance },
     { key: '2', value: t.cleaning },
@@ -90,15 +74,10 @@ export default function IssueEntryScreen({ navigation }) {
 
   useEffect(() => {
     const fetchInitialData = async () => {
-=======
-  useEffect(() => {
-    const fetchUsername = async () => {
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
       const storedUsername = await AsyncStorage.getItem('username');
       const storedHotelId = await AsyncStorage.getItem('hotelid');
       setUsername(storedUsername || '');
       setHotelId(storedHotelId || '');
-<<<<<<< HEAD
 
       try {
         const res = await fetch(`${BASE_URL}/Maintenance/assigned-users`);
@@ -115,11 +94,6 @@ export default function IssueEntryScreen({ navigation }) {
     };
 
     fetchInitialData();
-=======
-    };
-
-    fetchUsername();
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
   }, []);
 
   const handleChange = (key, value) => {
@@ -136,18 +110,11 @@ export default function IssueEntryScreen({ navigation }) {
       ...formState,
       addUser: username,
       hotelId: hotelId,
-<<<<<<< HEAD
       assignedPersonEmail: selectedUserEmail,
     };
 
     try {
       const res = await fetch(`${BASE_URL}/Maintenance/add-issue`, {
-=======
-    };
-
-    try {
-      const res = await fetch('http://172.20.10.2:5000/api/Maintenance/add-issue', {
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(issuePayload),
@@ -164,7 +131,6 @@ export default function IssueEntryScreen({ navigation }) {
         delay: 0,
       });
 
-<<<<<<< HEAD
 
 
       
@@ -185,8 +151,6 @@ export default function IssueEntryScreen({ navigation }) {
 
 
 
-=======
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
       setFormState({
         roomNumber: '',
         issueTitle: '',
@@ -196,14 +160,9 @@ export default function IssueEntryScreen({ navigation }) {
         assignedPerson: '',
       });
 
-<<<<<<< HEAD
       setSelectedCategory('');
       setSelectedAssignedPerson('');
       setSelectedUserEmail('');
-=======
-      setCategoryMenuVisible(false);
-      setAssignedPersonMenuVisible(false);
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
     } catch (err) {
       console.error('Error:', err.message);
       Alert.alert('Error submitting issue:', err.message);
@@ -211,7 +170,6 @@ export default function IssueEntryScreen({ navigation }) {
   };
 
   return (
-<<<<<<< HEAD
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
@@ -302,85 +260,6 @@ export default function IssueEntryScreen({ navigation }) {
         </ScrollView>
       </KeyboardAvoidingView>
     </TouchableWithoutFeedback>
-=======
-    <View style={styles.container(colors)}>
-      <View style={styles.languageSwitcher}>
-        <LanguageSwitcher />
-      </View>
-
-      <Card style={styles.card(colors)}>
-        <Card.Content>
-          <TextInput
-            label={t.roomNumber}
-            mode="outlined"
-            value={formState.roomNumber}
-            onChangeText={(text) => handleChange('roomNumber', text)}
-            style={styles.input}
-          />
-          <TextInput
-            label={t.issueTitle}
-            mode="outlined"
-            value={formState.issueTitle}
-            onChangeText={(text) => handleChange('issueTitle', text)}
-            style={styles.input}
-          />
-          <TextInput
-            label={t.issueDescription}
-            mode="outlined"
-            value={formState.issueDescription}
-            onChangeText={(text) => handleChange('issueDescription', text)}
-            multiline
-            numberOfLines={6}
-            style={[styles.input, styles.textArea]}
-          />
-          <Menu
-            visible={categoryMenuVisible}
-            onDismiss={() => setCategoryMenuVisible(false)}
-            anchor={
-              <TextInput
-                label={t.category}
-                mode="outlined"
-                value={formState.category}
-                onFocus={() => setCategoryMenuVisible(true)}
-                style={styles.input}
-              />
-            }
-          >
-            <Menu.Item onPress={() => handleChange('category', t.maintenance)} title={t.maintenance} />
-            <Menu.Item onPress={() => handleChange('category', t.cleaning)} title={t.cleaning} />
-            <Menu.Item onPress={() => handleChange('category', t.other)} title={t.other} />
-          </Menu>
-          <TextInput
-            label={t.source}
-            mode="outlined"
-            value={formState.source}
-            onChangeText={(text) => handleChange('source', text)}
-            style={styles.input}
-          />
-          <Menu
-            visible={assignedPersonMenuVisible}
-            onDismiss={() => setAssignedPersonMenuVisible(false)}
-            anchor={
-              <TextInput
-                label={t.assignedPerson}
-                mode="outlined"
-                value={formState.assignedPerson}
-                onFocus={() => setAssignedPersonMenuVisible(true)}
-                style={styles.input}
-              />
-            }
-          >
-            <Menu.Item onPress={() => handleChange('assignedPerson', 'John Doe')} title="John Doe" />
-            <Menu.Item onPress={() => handleChange('assignedPerson', 'Jane Smith')} title="Jane Smith" />
-            <Menu.Item onPress={() => handleChange('assignedPerson', 'Other')} title={t.other} />
-          </Menu>
-          <Button mode="contained" onPress={handleSubmit} style={styles.button}>
-            {t.submit}
-          </Button>
-        </Card.Content>
-      </Card>
-    </View>
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
   );
 }
 
@@ -412,8 +291,4 @@ const styles = StyleSheet.create({
     right: 15,
     zIndex: 10,
   },
-<<<<<<< HEAD
 });
-=======
-});
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d

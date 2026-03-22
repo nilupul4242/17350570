@@ -1,6 +1,5 @@
 {
   "expo": {
-<<<<<<< HEAD
     "name": "RoomRadar",
     "slug": "fehmlogExpo",
     "version": "1.0.0",
@@ -10,17 +9,6 @@
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/roomradar3.png",
-=======
-    "name": "fehmlogExpo",
-    "slug": "fehmlogExpo",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -29,7 +17,6 @@
     },
     "android": {
       "adaptiveIcon": {
-<<<<<<< HEAD
         "foregroundImage": "./assets/roomradar2.png",
         "backgroundColor": "#ffffff"
       },
@@ -45,15 +32,5 @@
       }
     },
     "owner": "nilupul4242"
-=======
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }    
->>>>>>> c8db735cdd9e183ab289877854c4facd2976364d
   }
 }

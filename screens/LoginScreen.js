@@ -47,7 +47,7 @@ export default function LoginScreen({ navigation }) {
         await AsyncStorage.setItem('username', username);
         await AsyncStorage.setItem('hotelid', hotelId);
 
-        await registerForPushNotificationsAsync();
+        await registerForPushNotificationsAsync(username);
 
         Toast.show('Login Successful.!', {
           duration: Toast.durations.LONG,

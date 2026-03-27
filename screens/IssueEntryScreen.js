@@ -131,26 +131,6 @@ export default function IssueEntryScreen({ navigation }) {
         delay: 0,
       });
 
-
-
-      
-
-    if (selectedUserEmail) {
-      fetch(`${BASE_URL}/Maintenance/send-notification`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: selectedUserEmail,
-          title: 'New Issue Assigned',
-          body: `A new issue "${formState.issueTitle}" has been assigned to you.`,
-          issueId: '12345', // Optional: could be returned from add-issue
-        }),
-      }).catch(err => console.error('Push notification error:', err));
-    }
-
-
-
-
       setFormState({
         roomNumber: '',
         issueTitle: '',

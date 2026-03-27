@@ -17,7 +17,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#ffffff",
+         "permissions": ["NOTIFICATIONS"]
       },
       "edgeToEdgeEnabled": true,
       "package": "com.nilupul4242.fehmlogExpo"

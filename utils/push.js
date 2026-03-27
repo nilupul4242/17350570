@@ -26,28 +26,28 @@ export async function registerForPushNotificationsAsync(username) {
       return;
     }
 
-    const projectId =
-      Constants.expoConfig?.extra?.eas?.projectId ??
-      Constants.easConfig?.projectId;
-
-    const tokenResponse = await Notifications.getExpoPushTokenAsync({
-      projectId,
-    });
+   const tokenResponse = await Notifications.getExpoPushTokenAsync({
+  projectId: "d7586374-00af-4283-a877-01ee1754f906",
+});
 
     token = tokenResponse.data;
 
     console.log("Expo Push Token:", token);
 
-    await fetch(`${BASE_URL}/Maintenance/update-push-token`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        username,
-        pushToken: token,
-      }),
-    });
+    if (token && username) {
+      await fetch(`${BASE_URL}/Maintenance/update-push-token`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username,
+          pushToken: token,
+        }),
+      });
+    } else {
+      console.log("Skipping token save ❌");
+    }
 
     return token;
   } catch (error) {
